@@ -1,5 +1,5 @@
-import {Box, Card, Flex, TextArea, rem} from '@sanity/ui'
-import styled from 'styled-components'
+import {Box, Card, Flex, TextArea, Theme, rem} from '@sanity/ui'
+import {styled} from 'styled-components'
 
 export const TextAreaWrapper = styled(TextArea)`
   resize: vertical !important;
@@ -26,11 +26,11 @@ export const CodemirrorWrapper = styled.div`
   }
 
   & .cm-line {
-    padding-left: ${({theme}) => rem(theme.sanity.space[3])};
+    padding-left: ${({theme}) => rem((theme as Theme).sanity.space[3])};
   }
 
   & .cm-content {
-    border-right-width: ${({theme}) => rem(theme.sanity.space[4])} !important;
+    border-right-width: ${({theme}) => rem((theme as Theme).sanity.space[4])} !important;
     padding-top: 0;
   }
 `

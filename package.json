@@ -17,33 +17,26 @@
   },
   "license": "MIT",
   "author": "William Iommi <william.iommi@gmail.com>",
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "source": "./src/index.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.esm.js",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
-  "source": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
+    "src"
   ],
   "scripts": {
-    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
     "clean": "rimraf dist",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "run-s build",
+    "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict",
     "prepare": "husky install",
     "test": "vitest"
@@ -57,8 +50,9 @@
     "@codemirror/state": "^6.3.1",
     "@codemirror/view": "^6.21.3",
     "@lezer/highlight": "^1.1.6",
-    "@sanity/incompatible-plugin": "^1.0.4",
-    "@sanity/ui": "^1.8.2",
+    "@sanity/color": "^3.0.8",
+    "@sanity/icons": "^3.8.0",
+    "@sanity/ui": "^2.16.29",
     "@uiw/react-codemirror": "^4.21.20",
     "js-beautify": "^1.14.9",
     "json5": "^2.2.3",
@@ -67,15 +61,15 @@
   "devDependencies": {
     "@commitlint/cli": "^17.7.2",
     "@commitlint/config-conventional": "^17.7.0",
-    "@sanity/pkg-utils": "^2.4.9",
-    "@sanity/plugin-kit": "^3.1.10",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@sanity/semantic-release-preset": "^4.1.4",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.1.3",
-    "@testing-library/react": "^14.0.0",
+    "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.5.1",
     "@types/js-beautify": "^1.14.1",
-    "@types/react": "^18.2.23",
-    "@types/styled-components": "^5.1.28",
+    "@types/react": "^19.3.4",
     "@typescript-eslint/eslint-plugin": "^6.7.3",
     "@typescript-eslint/parser": "^6.7.3",
     "@vitest/coverage-v8": "^0.34.6",
@@ -87,26 +81,43 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "husky": "^8.0.3",
+    "jsdom": "^20.0.3",
     "lint-staged": "^14.0.1",
     "msw": "^1.3.1",
     "npm-run-all": "^4.1.5",
     "prettier": "^3.0.3",
     "prettier-plugin-packagejson": "^2.4.6",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-is": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
     "rimraf": "^5.0.5",
-    "sanity": "^3.16.7",
-    "styled-components": "^5.3.11",
-    "typescript": "^5.2.2",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3",
     "vitest": "^0.34.6",
     "whatwg-fetch": "^3.6.19"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=14"
-  }
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "sideEffects": false
 }

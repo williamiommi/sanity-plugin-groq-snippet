@@ -1,3 +1,4 @@
+import json5 from 'json5'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useProjectId} from 'sanity'
 import {useRouter} from 'sanity/router'
@@ -39,6 +40,7 @@ const useSnippetForm = (snippetToUpdate?: GroqSnippet): useSnippetFormReturn => 
   const addSnippet = useGroqSnippetStore((s) => s.addSnippet)
   const updateSnippet = useGroqSnippetStore((s) => s.updateSnippet)
   const visionTool = useGroqSnippetStore((s) => s.visionTool)
+  const client = useGroqSnippetStore((s) => s.client)
   const [title, setTitle] = useState(snippetToUpdate?.title)
   const [description, setDescription] = useState(snippetToUpdate?.description)
   const [query, setQuery] = useState(snippetToUpdate?.query)
@@ -139,8 +141,24 @@ const useSnippetForm = (snippetToUpdate?: GroqSnippet): useSnippetFormReturn => 
       newQueryObj.params = queryParams
     }
     localStorage.setItem(localStorageVariable, JSON.stringify(newQueryObj))
-    router.navigateUrl({path: `${visionTool.name}`, replace: false})
-  }, [projectId, router, visionTool, query, queryParams])
+    // Vision 7 reads the key above only until it has stored state of its own, and opens the query
+    // URL a `<tool>[url]` search param names. Vision 6 ignores the param.
+    let search = ''
+    if (client && query) {
+      try {
+        const url = new URL(client.getUrl(client.getDataUrl('query')))
+        url.searchParams.set('query', query)
+        const params: Record<string, unknown> = queryParams ? json5.parse(queryParams) : {}
+        for (const [key, value] of Object.entries(params)) {
+          url.searchParams.set(`$${key}`, JSON.stringify(value))
+        }
+        search = `?${new URLSearchParams([[`${visionTool.name}[url]`, url.toString()]])}`
+      } catch {
+        // Params that don't parse leave Vision on the stored query alone
+      }
+    }
+    router.navigateUrl({path: `${visionTool.name}${search}`, replace: false})
+  }, [client, projectId, router, visionTool, query, queryParams])
 
   return {
     title,
