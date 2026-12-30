@@ -21,7 +21,7 @@ A Sanity plugin that lets you store and have quick access to frequently used or 
 
 ## ⚡️ Features
 
-- Sanity v3 plugin
+- Sanity Studio v6 (6.27+) and v7 plugin. Use v1 of this plugin for Studio v3–v5
 - Store your groq queries within the Sanity Studio
 - Use tags to mark your queries
 - v1.1.0+: Load your snippet on Vision tool
